@@ -476,3 +476,4 @@ body.menu-open .mnav{clip-path:circle(150% at calc(100% - var(--pad) - 14px) 38p
 body.menu-open .mnav__list li,body.menu-open .mnav__foot{opacity:1;transform:none;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.25s + var(--i)*70ms)}
 @media (prefers-reduced-motion:reduce){.mnav,body.menu-open .mnav{transition:none}.mnav__list li,.mnav__foot{transition:none!important}}
 @media (min-width:900px){.mnav,.burger{display:none}}
+.burger:focus{outline:none}.burger:focus-visible span{box-shadow:0 0 0 1px currentColor}
