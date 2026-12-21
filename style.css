@@ -444,3 +444,4 @@ body.menu-open .top.is-stuck .nav{top:66px;color:#fff}
 
 .nw{white-space:nowrap}
 @media (max-width:899px){.br-d{display:none}}
+.js .snums.on .num{opacity:1;transform:none}
