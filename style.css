@@ -133,7 +133,7 @@ p{text-wrap:pretty}
 .who__sm img{object-position:50% 12%}
 .who__badge{position:absolute;left:-3%;bottom:6%;padding:14px 18px;border-radius:var(--r);background:#fff;color:var(--deep);font-size:.8125rem;line-height:1.2;box-shadow:0 20px 40px rgba(58,14,38,.22)}
 .who__badge b{display:block;font:500 2rem/1 var(--serif);color:var(--bur);margin-bottom:2px}
-.who__txt h2{font-size:clamp(2.125rem,4vw,3.5rem);line-height:1.04;margin:20px 0 22px;text-wrap:pretty}
+.who__txt h2{font-size:clamp(2rem,3.1vw,2.875rem);line-height:1.08;margin:20px 0 22px;text-wrap:pretty}
 .who__txt h2 em{font-style:italic;font-weight:400;color:var(--bur)}
 .who__txt h2 em,.who__txt h2 em .w{background:linear-gradient(100deg,var(--bur),var(--vivid));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.06em}
 .who__txt h2.split em{background:none;-webkit-text-fill-color:currentColor;padding-right:0}
@@ -441,3 +441,6 @@ body.menu-open .top.is-stuck .nav{top:66px;color:#fff}
 /* wpis: mniejsze zdjęcie */
 @media (min-width:1000px){.post__img{grid-column:1;max-width:760px;aspect-ratio:16/10}.post__body{grid-column:1}.post__fact{grid-column:2;grid-row:1/span 2}}
 @media (min-width:900px){.hero__soc{right:calc(max(10px,calc(var(--pad) - 36px),calc((100vw - var(--max))/2 + var(--pad) - 36px)) - max(0px,calc((100vw - var(--max))/2)) - var(--pad) - 22px)}.post__fact{top:90px}}
+
+.nw{white-space:nowrap}
+@media (max-width:899px){.br-d{display:none}}

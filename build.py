@@ -107,7 +107,7 @@ home=f'''<section class="hero" id="top">
     <div class="strips__box">{strips([("scena_mikrofon","Krystian Werecki w bluzie, z mikrofonem, podczas miejskiego wydarzenia","40% 30%",1400,934),("rynek_mieszkancy","Krystian Werecki rozmawia z mieszkankami na świdnickim Rynku","40% 40%",1400,934),("pies_park","Krystian Werecki z psem w parku","22% 20%",1067,1600)],"strips--3")}<span class="badge"><b>2014</b>od tego roku w samorządzie</span></div>
     <div class="who__txt rv">
       <p class="eye">Kim jestem</p>
-      <h2>Stąd jestem. <em>Tu się urodziłem, dorastałem</em> i zaczynałem jako społecznik.</h2>
+      <h2>Stąd jestem.<br class="br-d"> <em><span class="nw">Tu się urodziłem,</span> dorastałem</em> <span class="nw">i zaczynałem</span> jako społecznik.</h2>
       <p>{C.INTRO_P[0]}</p>
       <ul class="who__facts">
         <li><b>Prawnik</b><span>absolwent Uniwersytetu Wrocławskiego</span></li>
