@@ -2,9 +2,12 @@
 const $=(q,c=document)=>c.querySelector(q),$$=(q,c=document)=>[...c.querySelectorAll(q)];
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* menu */
-const b=$('.burger'),n=$('#nav');
-if(b)b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);document.body.classList.toggle('menu-open',o)});
-if(n)n.addEventListener('click',e=>{if(e.target.closest('a')&&b){b.setAttribute('aria-expanded',false);document.body.classList.remove('menu-open')}});
+const b=$('.burger'),mn=$('#mnav');
+const setMenu=o=>{b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Zamknij menu':'Otwórz menu');document.body.classList.toggle('menu-open',o);mn.inert=!o;if(o)setTimeout(()=>{const a=$('a',mn);a&&a.focus({preventScroll:true})},350)};
+if(b&&mn){b.addEventListener('click',()=>setMenu(b.getAttribute('aria-expanded')!=='true'));
+  mn.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){setMenu(false);b.focus()}});
+  matchMedia('(min-width:900px)').addEventListener('change',e=>{if(e.matches)setMenu(false)})}
 /* sticky menu */
 const top=$('.top');if(top){const st=()=>top.classList.toggle('is-stuck',scrollY>Math.min(innerHeight*.6,480));addEventListener('scroll',st,{passive:true});st()}
 /* podział nagłówków na słowa */
