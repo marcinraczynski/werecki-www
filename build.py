@@ -88,7 +88,6 @@ def ncard(n,cls="ncard",lead=True,sizes="(min-width:1000px) 30vw, 92vw"):
 # ---------- START
 areas="".join(f'<li><i>{i:02d}</i><h3>{a}</h3><p>{b}</p></li>' for i,(a,b) in enumerate(C.AREAS,1))
 home=f'''<section class="hero" id="top">
-  <span class="hero__glow" aria-hidden="true"></span>
   <img class="hero__city" src="img/miasto_rynek-1400.webp" srcset="img/miasto_rynek-800.webp 800w, img/miasto_rynek-1400.webp 1400w" sizes="100vw" alt="" width="1400" height="1296">
   <div class="wrap">
     <div class="hero__txt">
@@ -190,14 +189,14 @@ about=f'''<section class="hero hero--about">
     <ul class="funds rv">{funds}</ul>
   </div>
 </section>
-<section class="sec">
+<section class="sec sec--sport">
   <div class="wrap">
     <div class="sec__head rv"><div><p class="eye">Sport</p><h2>Miasto, które się rusza</h2></div><p>{C.ABOUT_SPORT_P}</p></div>
     {strips([("lodowisko_dzieci","Dzieci na świdnickim lodowisku","30% 50%",1400,934),("basen_letni","Letni basen w Świdnicy","50% 50%",1400,1390),("bieg_meta","Na mecie świdnickiego biegu","70% 40%",1400,934),("medal_bieg","Wręczanie medali młodym sportowcom","80% 40%",1400,934),("curling","Krystian Werecki gra w curling","55% 50%",1400,934),("bieg_zimowy","Zimowy bieg w Świdnicy","35% 40%",1400,934)],"strips--wide")}
     <div class="snums rv">{sport}</div>
   </div>
 </section>
-<section class="sec role">
+<section class="sec role sec--faq">
   <div class="wrap faq">
     <div class="rv"><p class="eye">Pytania</p><h2>Krótko i konkretnie</h2></div>
     <div>{faq}</div>

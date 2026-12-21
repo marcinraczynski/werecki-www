@@ -5,6 +5,8 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const b=$('.burger'),n=$('#nav');
 if(b)b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);document.body.classList.toggle('menu-open',o)});
 if(n)n.addEventListener('click',e=>{if(e.target.closest('a')&&b){b.setAttribute('aria-expanded',false);document.body.classList.remove('menu-open')}});
+/* sticky menu */
+const top=$('.top');if(top){const st=()=>top.classList.toggle('is-stuck',scrollY>Math.min(innerHeight*.6,480));addEventListener('scroll',st,{passive:true});st()}
 /* podział nagłówków na słowa */
 $$('.sec h2, .meet h2, .hero--sub h1').forEach(h=>{let i=0;const walk=node=>{[...node.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('w'))walk(c)})};walk(h);h.classList.add('split')});
 $$('.areas li').forEach((li,i)=>li.style.setProperty('--i',i));
@@ -18,11 +20,10 @@ if(rm||!('IntersectionObserver' in window)){targets.forEach(e=>e.classList.add('
     const f=t=>{const k=Math.min(1,(t-t0)/1600),v=end*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec).replace('.',',');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
   $$('[data-count]').forEach(e=>co.observe(e));
 }
-/* hero: paralaksa i poświata */
+/* hero: paralaksa */
 const hero=$('.hero'),city=hero&&$('.hero__city',hero),fig=hero&&$('.hero__fig',hero);
 if(hero&&!rm){let tick=false;
   addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,innerHeight);if(city)city.style.transform=`translateY(${y*.25}px) scale(1.08)`;if(fig)fig.style.translate=`0 ${y*.08}px`;tick=false})},{passive:true});
-  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
   if(city)city.style.transform='scale(1.08)';
 }
 /* galeria */
