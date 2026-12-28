@@ -2,7 +2,7 @@ import content as C, html
 e=html.escape
 def img(n,alt,sizes="(min-width:900px) 46vw, 92vw",cls="",lazy=True,w=1400,h=934):
     return f'<img {"class=%s "%cls if cls else ""}{"loading=lazy " if lazy else ""}src="img/{n}-800.webp" srcset="img/{n}-800.webp 800w, img/{n}-1400.webp 1400w" sizes="{sizes}" alt="{e(alt)}" width="{w}" height="{h}">'
-NAV=[("index.html","Start"),("o-mnie.html","O mnie"),("aktualnosci.html","Aktualności"),("index.html#spotkanie","Kontakt")]
+NAV=[("index.html","Start"),("o-mnie.html","O mnie"),("aktualnosci.html","Aktualności")]
 def page(fn,title,desc,body,cur,solid=False):
     nav="".join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in NAV)
     mnav="".join(f'<li style="--i:{i}"><a href="{h}"{" aria-current=page" if h==cur else ""}><i>0{i+1}</i>{t}</a></li>' for i,(h,t) in enumerate(NAV))
@@ -26,15 +26,15 @@ def page(fn,title,desc,body,cur,solid=False):
   <div class="wrap">
     <a class="brand" href="index.html">Krystian Werecki</a>
     <nav class="nav" id="nav" aria-label="Główne">{nav}</nav>
-    <a class="btn btn--main top__cta" href="index.html#spotkanie">Umów spotkanie</a>
+    <a class="btn btn--main top__cta" href="index.html#spotkanie">Spotkajmy się</a>
     <button class="burger" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Otwórz menu"><span></span><span></span></button>
   </div>
 </header>
 <div class="mnav" id="mnav" inert>
   <div class="mnav__in">
     <ul class="mnav__list">{mnav}</ul>
-    <div class="mnav__foot" style="--i:4">
-      <a class="btn btn--main" href="index.html#spotkanie">Umów spotkanie</a>
+    <div class="mnav__foot" style="--i:3">
+      <a class="btn btn--main" href="index.html#spotkanie">Spotkajmy się</a>
       <p class="mnav__soc"><a href="{C.FB}">Facebook</a><a href="{C.IG}">Instagram</a><a href="{C.LI}">LinkedIn</a></p>
     </div>
   </div>
