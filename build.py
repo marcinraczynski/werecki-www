@@ -52,7 +52,7 @@ def page(fn,title,desc,body,cur,solid=False):
       <div><h2>Dyżury</h2><ul>{duties}</ul></div>
       <div><h2>Kontakt</h2><ul><li>Urząd Miejski w Świdnicy</li><li><a href="{C.TEL}">{C.PHONE}</a></li><li><a href="mailto:{C.MAIL}">{C.MAIL}</a></li></ul></div>
     </div>
-    <div class="foot__end"><span>© 2026 Krystian Werecki</span><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="#tresc">Do góry</a></div>
+    <div class="foot__end"><span>© 2027 Krystian Werecki</span><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="#tresc">Do góry</a></div>
   </div>
 </footer>
 <dialog class="lb" aria-label="Galeria zdjęć">

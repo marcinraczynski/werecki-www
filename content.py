@@ -100,7 +100,7 @@ ABOUT_LEAD = "Społecznik, radny, urzędnik, dyrektor wydziału, dziś zastępca
 ABOUT_BIO = ("Krystian Werecki jest zastępcą prezydenta Świdnicy od lipca 2022 roku. Urodził się i dorastał w Świdnicy. "
              "Jest prawnikiem, absolwentem Uniwersytetu Wrocławskiego, a w samorządzie pracuje od 2014 roku.")
 HOME_P = [
-    "Świdnica to miejsce, w którym się urodziłem, dorastałem i zdobywałem pierwsze doświadczenia zawodowe. Tutaj też po raz pierwszy zaangażowałem się w działalność społeczną, która z czasem stała się początkiem mojej pracy w samorządzie.",
+    "Tutaj też po raz pierwszy zaangażowałem się w działalność społeczną, która z czasem stała się początkiem mojej pracy w samorządzie.",
     "Jeszcze w szkole średniej trafiłem do Polskiego Czerwonego Krzyża. Tam nauczyłem się dostrzegać potrzeby drugiego człowieka, słuchać i współpracować. Te doświadczenia do dziś są dla mnie ważnym uzupełnieniem przygotowania zawodowego.",
 ]
 EDU = [("Uniwersytet Wrocławski", "Prawo"), ("Uniwersytet Ekonomiczny w Krakowie", "MBA in Community Management"),

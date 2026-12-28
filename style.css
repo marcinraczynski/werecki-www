@@ -485,3 +485,9 @@ body.menu-open .mnav__list li,body.menu-open .mnav__foot{opacity:1;transform:non
 .strips.strips--open>div.is-open{flex-grow:3.9}
 @media (max-width:899px){.strips--open{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}.strips--open::-webkit-scrollbar{display:none}.strips.strips--open>div,.strips.strips--open>div.is-open{flex:0 0 86%;aspect-ratio:4/3;scroll-snap-align:start}}
 @media (max-width:899px){.meet__pics .badge{display:none}}
+
+/* Spotkajmy się / i porozmawiajmy: zawsze dwa wiersze */
+.meet h2 em{display:block}
+/* O mnie: niższe hero, głowa bliżej nawigacji */
+@media (min-width:900px){.hero--about .wrap{min-height:min(100svh,720px)}.hero--about .hero__fig{width:min(100%,calc((min(100svh,720px) - 100px)*.75))}}
+@media (min-width:900px){.hero--about+.sec{padding-top:60px}.hero--about+.sec .intro{padding-top:0}}
