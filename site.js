@@ -29,6 +29,8 @@ if(hero&&!rm){let tick=false;
   addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,innerHeight);if(city)city.style.transform=`translateY(${y*.25}px) scale(1.08)`;if(fig)fig.style.translate=`0 ${y*.08}px`;tick=false})},{passive:true});
   if(city)city.style.transform='scale(1.08)';
 }
+/* dyżury: szeroko otwarte zdjęcie */
+$$('.strips--open>div').forEach(c=>{const op=()=>{$$(':scope>div',c.parentNode).forEach(x=>x.classList.toggle('is-open',x===c))};c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')op()});c.addEventListener('focus',op)});
 /* galeria */
 const lb=$('.lb');if(!lb)return;
 const img=$('.lb__img',lb),cap=$('.lb__cap',lb),cnt=$('.lb__count',lb);let list=[],idx=0;

@@ -76,18 +76,23 @@ def subhero(tag,h1,lead,pic="",bg=""):
 
 def strips(items,cls=""):
     return f'<div class="strips {cls} rv">'+"".join(f'<div style="--pos:{pos}">{img(n,alt,"(min-width:900px) 16vw, 30vw",w=w,h=h)}</div>' for n,alt,pos,w,h in items)+'</div>'
-def meet():
+MEET={"start":[("rozmowa_seniorki","Krystian Werecki rozmawia z seniorkami","88% 30%"),("stoisko_fundacja","Krystian Werecki rozmawia z wolontariuszkami przy stoisku fundacji","70% 35%"),("harcerze","Krystian Werecki z harcerzami w Rynku","50% 30%")],
+"omnie":[("rozmowa_seniorki","Krystian Werecki rozmawia z seniorkami","88% 30%"),("potancowka_seniorzy","Krystian Werecki wśród mieszkańców pod ratuszem","42% 30%"),("harcerze","Krystian Werecki z harcerzami w Rynku","50% 30%")]}
+def meet(k="start"):
     d="".join(f'<div class="dcard"><b>{a}</b><span>{b}</span><span>{c}</span></div>' for a,b,c in C.DUTIES)
+    ph="".join(f'<div class="{"is-open" if i==0 else ""}" style="--pos:{pos}">{img(n,alt,"(min-width:900px) 60vw, 86vw")}</div>' for i,(n,alt,pos) in enumerate(MEET[k]))
     return f'''<section class="sec meet" id="spotkanie">
   <div class="wrap">
     <div class="rv">
       <p class="eye">Dyżury dla mieszkańców</p>
       <h2>Spotkajmy się <em>i porozmawiajmy</em></h2>
       <p class="meet__p">{C.DUTY_P}</p>
+    </div>
+    <div class="rv meet__side">
       <div class="duty">{d}</div>
       <div class="meet__cta"><a class="btn btn--main" href="mailto:{C.MAIL}">Napisz wiadomość</a><p>Termin umówisz też pod numerem <a href="{C.TEL}">{C.PHONE}</a></p></div>
     </div>
-    <div class="strips__box">{strips([("stoisko_fundacja","Krystian Werecki rozmawia z wolontariuszkami przy stoisku fundacji","68% 35%",1400,934),("harcerze","Krystian Werecki z harcerzami w Rynku","50% 30%",1400,934),("potancowka_seniorzy","Krystian Werecki wśród mieszkańców na potańcówce pod ratuszem","42% 30%",1400,934)],"strips--3")}<span class="badge"><b>400+</b>rozmów z mieszkańcami</span></div>
+    <div class="strips__box meet__pics"><div class="strips strips--open rv">{ph}</div><span class="badge"><b>400+</b>rozmów z mieszkańcami</span></div>
   </div>
 </section>'''
 
@@ -114,7 +119,7 @@ home=f'''<section class="hero" id="top">
 
 <section class="sec who" id="kim">
   <div class="wrap">
-    <div class="strips__box">{strips([("scena_mikrofon","Krystian Werecki w bluzie, z mikrofonem, podczas miejskiego wydarzenia","40% 30%",1400,934),("rynek_mieszkancy","Krystian Werecki rozmawia z mieszkankami na świdnickim Rynku","40% 40%",1400,934),("pies_park","Krystian Werecki z psem w parku","22% 20%",1067,1600)],"strips--3")}<span class="badge"><b>2014</b>od tego roku w samorządzie</span></div>
+    <div class="strips__box">{strips([("scena_mikrofon","Krystian Werecki w bluzie, z mikrofonem, podczas miejskiego wydarzenia","40% 30%",1400,934),("dzieci_osir","Krystian Werecki z młodymi zawodnikami po biegu","40% 40%",1400,934),("pies_park","Krystian Werecki z psem w parku","22% 20%",1067,1600)],"strips--3")}<span class="badge"><b>2014</b>od tego roku w samorządzie</span></div>
     <div class="who__txt rv">
       <p class="eye">Kim jestem</p>
       <h2>Stąd jestem.<br class="br-d"> <em><span class="nw">Tu się urodziłem,</span> dorastałem</em> <span class="nw">i zaczynałem</span> jako społecznik.</h2>
@@ -129,9 +134,14 @@ home=f'''<section class="hero" id="top">
   </div>
 </section>
 
+<section class="band" aria-label="Rozmowa z mieszkankami na Rynku">
+  <img loading="lazy" src="img/rynek_mieszkancy-1400.webp" srcset="img/rynek_mieszkancy-800.webp 800w, img/rynek_mieszkancy-1400.webp 1400w, img/rynek_mieszkancy-2048.webp 2048w" sizes="100vw" alt="Krystian Werecki rozmawia z mieszkankami na świdnickim Rynku" width="2048" height="1365">
+  <div class="wrap"><p class="band__q rv">Samorząd zaczyna się <em>od rozmowy</em></p></div>
+</section>
+
 <section class="sec role" id="rola">
   <div class="wrap">
-    <div class="sec__head rv"><div><p class="eye">Czym się zajmuję</p><h2>Sprawy, które czujesz na co dzień</h2></div><p>Jako zastępca prezydenta odpowiadam za siedem obszarów miasta. Za każdym stoją konkretne przedsięwzięcia.</p></div>
+    <div class="sec__head rv"><div><p class="eye">Czym się zajmuję</p><h2>Sprawy ważne na co dzień</h2></div><p>Jako zastępca prezydenta odpowiadam za siedem obszarów miasta. Za każdym stoją konkretne przedsięwzięcia.</p></div>
     <ul class="areas rv">{areas}<li class="areas__cta"><a href="o-mnie.html#praktyka">Zobacz, co z tego wynika</a><span>Szczegóły i liczby na stronie O mnie</span></li></ul>
   </div>
 </section>
@@ -169,9 +179,9 @@ faq="".join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' fo
 about=f'''<section class="hero hero--about">
   <img class="hero__city" src="img/miasto_widok_wieza-1400.webp" srcset="img/miasto_widok_wieza-800.webp 800w, img/miasto_widok_wieza-1400.webp 1400w" sizes="100vw" alt="" width="1400" height="934">
   <div class="wrap">
-    <div class="hero__txt"><p class="eye">O mnie</p><h1>Od społecznika <em>do zastępcy prezydenta</em></h1><p class="hero__lead">{C.ABOUT_LEAD}</p>
+    <div class="hero__txt"><p class="eye">O mnie</p><h1>Miasto znam <em>z bliska</em></h1><p class="hero__lead">{C.ABOUT_LEAD}</p>
       <div class="hero__cta"><a class="btn btn--main" href="#droga">Zobacz moją drogę</a><a class="btn btn--ghost" href="#spotkanie">Umów spotkanie</a></div></div>
-    <div class="hero__fig"><img src="img/portret_park-800.webp" alt="Krystian Werecki, uśmiechnięty, w niebieskiej marynarce" width="1008" height="1524" fetchpriority="high"></div>
+    <div class="hero__fig"><img src="img/portret_koszula-800.webp" srcset="img/portret_koszula-800.webp 800w, img/portret_koszula-1400.webp 1256w" sizes="(min-width:900px) 40vw, 90vw" alt="Krystian Werecki, uśmiechnięty, w białej koszuli" width="1256" height="1673" fetchpriority="high"></div>
   </div>
 </section>'''+f'''
 <section class="sec">
@@ -222,7 +232,7 @@ news=subhero("Aktualności","Co słychać <em>w Świdnicy</em>","Rozmowy, wydarz
     <div class="grid3">{"".join(ncard(n) for n in N)}</div>
   </div>
 </section>
-{meet()}'''
+{meet("omnie")}'''
 page("aktualnosci.html","Aktualności. Krystian Werecki","Aktualności Krystiana Wereckiego, zastępcy prezydenta Świdnicy.",news,"aktualnosci.html")
 
 # ---------- WPIS
