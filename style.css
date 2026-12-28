@@ -478,14 +478,6 @@ body.menu-open .mnav__list li,body.menu-open .mnav__foot{opacity:1;transform:non
 @media (min-width:900px){.mnav,.burger{display:none}}
 .burger:focus{outline:none}.burger:focus-visible span{box-shadow:0 0 0 1px currentColor}
 
-/* szerokie zdjęcie z ludźmi */
-.band{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(440px,56vw,800px);color:#fff;background:var(--deep)}
-.band>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(58,14,38,0) 45%,rgba(58,14,38,.88))}
-.band .wrap{width:100%;padding-block:0 clamp(32px,5vw,72px)}
-.band__q{font:500 clamp(2.25rem,5.4vw,4.75rem)/1.02 var(--serif);letter-spacing:-.015em;text-wrap:balance;max-width:14em}
-.band__q em{font-weight:400;color:var(--blush)}
-
 /* dyżury: tekst u góry, pod nim zdjęcia otwierane szeroko */
 @media (min-width:900px){.meet .wrap{align-items:end;row-gap:64px}.meet__pics{grid-column:1/-1}.meet__p{margin-bottom:0}.meet .duty{margin-bottom:24px}}
 .strips--open{height:clamp(360px,37vw,500px)}

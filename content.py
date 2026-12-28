@@ -46,7 +46,7 @@ STEPS = [
     ("2022", "Od lipca 2022", "Zastępca prezydenta",
      "Zastępca prezydenta Świdnicy, ponownie powołany na kadencję od 2024 do 2029 roku.",
      "Zastępca prezydenta Świdnicy od lipca 2022 roku. Dziś wszystkie wcześniejsze doświadczenia wykorzystuję w codziennej pracy dla miasta.",
-     "biurko", "Krystian Werecki przy biurku w swoim gabinecie", "45% 50%"),
+     "biurko", "Krystian Werecki przy biurku w swoim gabinecie", "50% 50%"),
 ]
 
 AREAS = [

@@ -76,8 +76,8 @@ def subhero(tag,h1,lead,pic="",bg=""):
 
 def strips(items,cls=""):
     return f'<div class="strips {cls} rv">'+"".join(f'<div style="--pos:{pos}">{img(n,alt,"(min-width:900px) 16vw, 30vw",w=w,h=h)}</div>' for n,alt,pos,w,h in items)+'</div>'
-MEET={"start":[("rozmowa_seniorki","Krystian Werecki rozmawia z seniorkami","88% 30%"),("stoisko_fundacja","Krystian Werecki rozmawia z wolontariuszkami przy stoisku fundacji","70% 35%"),("harcerze","Krystian Werecki z harcerzami w Rynku","50% 30%")],
-"omnie":[("rozmowa_seniorki","Krystian Werecki rozmawia z seniorkami","88% 30%"),("potancowka_seniorzy","Krystian Werecki wśród mieszkańców pod ratuszem","42% 30%"),("harcerze","Krystian Werecki z harcerzami w Rynku","50% 30%")]}
+MEET={"start":[("rynek_mieszkancy","Krystian Werecki rozmawia z mieszkankami na świdnickim Rynku","48% 30%"),("stoisko_fundacja","Krystian Werecki rozmawia z wolontariuszkami przy stoisku fundacji","70% 35%"),("harcerze","Krystian Werecki z harcerzami w Rynku","50% 30%")],
+"omnie":[("rynek_mieszkancy","Krystian Werecki rozmawia z mieszkankami na świdnickim Rynku","48% 30%"),("potancowka_seniorzy","Krystian Werecki wśród mieszkańców pod ratuszem","42% 30%"),("harcerze","Krystian Werecki z harcerzami w Rynku","50% 30%")]}
 def meet(k="start"):
     d="".join(f'<div class="dcard"><b>{a}</b><span>{b}</span><span>{c}</span></div>' for a,b,c in C.DUTIES)
     ph="".join(f'<div class="{"is-open" if i==0 else ""}" style="--pos:{pos}">{img(n,alt,"(min-width:900px) 60vw, 86vw")}</div>' for i,(n,alt,pos) in enumerate(MEET[k]))
@@ -132,11 +132,6 @@ home=f'''<section class="hero" id="top">
       <a class="btn btn--plum" href="o-mnie.html">Poznaj moją historię</a>
     </div>
   </div>
-</section>
-
-<section class="band" aria-label="Rozmowa z mieszkankami na Rynku">
-  <img loading="lazy" src="img/rynek_mieszkancy-1400.webp" srcset="img/rynek_mieszkancy-800.webp 800w, img/rynek_mieszkancy-1400.webp 1400w, img/rynek_mieszkancy-2048.webp 2048w" sizes="100vw" alt="Krystian Werecki rozmawia z mieszkankami na świdnickim Rynku" width="2048" height="1365">
-  <div class="wrap"><p class="band__q rv">Samorząd zaczyna się <em>od rozmowy</em></p></div>
 </section>
 
 <section class="sec role" id="rola">
